@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: tarefas-api
+    runtime: docker
+    rootDir: backend
+    plan: free

@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - dados:/app/data
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_URL: http://localhost:8080
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+
+volumes:
+  dados:
